@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kebijakan Privasi Bery-Bery Messenger 1.0.0: apa yang dienkripsi end-to-end, apa yang dilihat server, layanan pihak lain seperti YouTube dan Firebase, izin Android, dan cara menghapus data.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230A0A0C'/%3E%3Cpath d='M3 5l2.5 3L3 11M7.5 11h5.5' stroke='%238A5CF6' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Kebijakan Privasi Bery-Bery Messenger</title>
+<style>
+  :root {
+    --bg: #0A0A0C;
+    --surface: #141419;
+    --elevated: #1E1E26;
+    --text: #E6E6E6;
+    --text-2: #CFCFD6;
+    --muted: #9A9AA6;
+    --accent: #8A5CF6;
+    --accent-text: #A98BF9;
+    --wordmark: #008B8B;
+    --divider: #22222A;
+    --amber: #F0B866;
+    --mint: #7BE0B0;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+
+    --radius: 10px;
+    --tap: 44px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  a { color: var(--accent-text); }
+  a:hover { color: #C3AEFB; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .skip {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    background: var(--elevated);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+    text-decoration: none;
+    z-index: 50;
+    transition: top 120ms ease;
+  }
+  .skip:focus { top: var(--space-4); }
+
+  header.site {
+    border-bottom: 1px solid var(--divider);
+    padding: var(--space-4) var(--space-5);
+  }
+  .head-inner {
+    max-width: 78ch;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+  }
+  .wordmark {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--wordmark);
+  }
+  .wordmark .x { color: var(--accent-text); }
+
+  .doc-nav { margin: 0; }
+  .doc-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius);
+    background: var(--elevated);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .doc-nav a:hover { border-color: var(--accent); color: #FFFFFF; }
+
+  main.wrap {
+    max-width: 78ch;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5) var(--space-7);
+  }
+
+  article { max-width: 70ch; }
+
+  h1 {
+    color: var(--text);
+    font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.1rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--space-2);
+  }
+  h2 {
+    color: var(--text);
+    font-size: 1.28rem;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    margin: var(--space-7) 0 var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--divider);
+    scroll-margin-top: var(--space-4);
+  }
+  h3 {
+    color: var(--text);
+    font-size: 1.02rem;
+    line-height: 1.4;
+    margin: var(--space-5) 0 var(--space-2);
+    scroll-margin-top: var(--space-4);
+  }
+
+  p { margin: 0 0 var(--space-4); }
+  ul, ol { padding-left: 1.25em; margin: 0 0 var(--space-4); }
+  li { margin-bottom: var(--space-2); }
+  li:last-child { margin-bottom: 0; }
+
+  .doc-meta {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .lead { color: var(--text); font-size: 1.06rem; }
+
+  /* Ringkasan pembuka */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    margin: var(--space-5) 0 var(--space-6);
+  }
+  .summary h2 {
+    margin: 0 0 var(--space-3);
+    padding-top: 0;
+    border-top: 0;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .summary ul { margin: 0; padding-left: 1.1em; }
+  .summary li { color: var(--text); margin-bottom: var(--space-3); }
+
+  /* Penanda jenis informasi. Arti dibawa oleh teksnya, bukan warnanya. */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .tag {
+    display: inline-block;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 3px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: var(--elevated);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+  .t-lokal { color: var(--accent-text); }
+  .t-luar { color: var(--amber); }
+  .t-kontrol { color: var(--mint); }
+
+  .callout {
+    background: var(--elevated);
+    border: 1px solid var(--divider);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-5);
+    margin: var(--space-5) 0;
+  }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout p:first-child { color: var(--text); }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: var(--radius);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+  .toc h2 {
+    margin: 0 0 var(--space-3);
+    padding-top: 0;
+    border-top: 0;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc ol { margin: 0; padding-left: 1.4em; }
+  .toc li { margin-bottom: var(--space-1); }
+  .toc a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 6px 0;
+    text-decoration-color: rgba(169, 139, 249, 0.4);
+  }
+
+  .scroll-x { overflow-x: auto; margin: 0 0 var(--space-4); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  caption { text-align: left; color: var(--muted); font-size: 0.9rem; padding-bottom: var(--space-2); }
+  th, td {
+    border: 1px solid var(--divider);
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { color: var(--text); background: var(--elevated); font-weight: 600; }
+
+  code {
+    background: #0F0F14;
+    border: 1px solid var(--divider);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .sign-off {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--divider);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 520px) {
+    main.wrap { padding: var(--space-5) var(--space-4) var(--space-6); }
+    .summary, .toc, .callout { padding: var(--space-4); }
+  }
+
+  /* Penanda dijaga satu baris di lebar normal. Pada lebar ekstrem (zoom tinggi di
+     layar kecil) membungkus lebih baik daripada memaksa seluruh halaman menggeser. */
+  @media (max-width: 380px) {
+    .tag { white-space: normal; overflow-wrap: anywhere; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  @media print {
+    body { background: #FFFFFF; color: #1A1A1A; font-size: 10.5pt; line-height: 1.5; }
+    header.site, .skip, .doc-nav { display: none; }
+    main.wrap { max-width: none; padding: 0; }
+    article { max-width: none; }
+    h1, h2, h3 { color: #000000; page-break-after: avoid; }
+    h1 { font-size: 20pt; }
+    h2 { font-size: 13pt; border-top: 1px solid #BBBBBB; margin-top: 22pt; }
+    h3 { font-size: 11pt; }
+    a { color: #000000; text-decoration: underline; }
+    .summary, .toc, .callout { background: #FFFFFF; border: 1px solid #BBBBBB; border-left-width: 3px; page-break-inside: avoid; }
+    .summary li, .callout p:first-child, .lead { color: #000000; }
+    .tag { border: 1px solid #666666; color: #333333; background: #FFFFFF; }
+    .doc-meta, .sign-off, caption { color: #444444; }
+    th { background: #EEEEEE; color: #000000; }
+    th, td { border: 1px solid #999999; }
+    table, .scroll-x { overflow: visible; page-break-inside: avoid; }
+    code { background: #FFFFFF; border: 1px solid #BBBBBB; color: #000000; }
+    p, li { orphans: 3; widows: 3; }
+  }
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#doc">Lompat ke isi kebijakan</a>
+
+<header class="site">
+  <div class="head-inner">
+    <p class="wordmark">Bery-Bery Messenger</p>
+    <p class="doc-nav"><a href="../../index.html">Kembali ke Privacy Center</a></p>
+  </div>
+</header>
+
+<main class="wrap" id="doc">
+<article data-policy-content>
+
+  <h1>Kebijakan Privasi Bery-Bery Messenger</h1>
+
+  <p class="doc-meta">Terakhir diperbarui: 23 Desember 2026 &middot; Berlaku untuk versi 1.0.0
+  (aplikasi Android paket <code>io.github.exsokamabay.bery2messenger</code>, serta aplikasi web dan
+  server di <code>bery2messenger.com</code>)</p>
+
+  <p class="lead">Bery-Bery Messenger (BBM) adalah aplikasi chat untuk Android dan browser. Di dalamnya
+  ada chat pribadi dan grup, panggilan suara dan video, live video grup, Feeds, channel, dan asisten
+  kmy-assisten.</p>
+
+  <p>Halaman ini menjelaskan data apa yang dipakai BBM, siapa yang bisa melihatnya, dan cara
+  menghapusnya. Isinya disusun dari pemeriksaan langsung terhadap kode sumber aplikasi Android,
+  aplikasi web, dan server, serta pengaturan server yang sedang berjalan. Ini halaman pertama BBM di
+  Privacy Center.</p>
+
+  <section class="summary" aria-labelledby="intinya">
+    <h2 id="intinya">Intinya</h2>
+    <ul>
+      <li>Isi chat, stiker, foto, berkas, dan pesan suara dienkripsi end-to-end di perangkat Anda.
+      Server menyimpan dan meneruskan versi terkunci yang tidak bisa dibacanya. Server tetap tahu
+      siapa berkirim pesan dengan siapa, kapan, jenis pesannya, dan ukurannya.</li>
+      <li>Profil, posting Feeds, channel, dan chat dengan kmy-assisten tidak dienkripsi end-to-end.
+      Pengelola server bisa membacanya.</li>
+      <li>BBM tidak punya iklan, analytics, atau pelaporan crash, dan tidak membaca kontak telepon,
+      lokasi, atau galeri Anda.</li>
+      <li>BBM memakai lima layanan pihak lain: Cloudflare, Resend, Firebase Cloud Messaging, YouTube,
+      dan DuckDuckGo. Rincian data yang diterima masing-masing ada di bagian Layanan pihak lain.</li>
+      <li>Dalam panggilan dan live grup, perangkat tersambung langsung satu sama lain, jadi peserta
+      lain bisa mengetahui alamat IP Anda.</li>
+      <li>Belum ada tombol hapus akun. Untuk menghapus akun, kirim email ke alamat di bagian Kontak.</li>
+    </ul>
+  </section>
+
+  <nav class="toc" aria-labelledby="daftar-isi">
+    <h2 id="daftar-isi">Daftar isi</h2>
+    <ol>
+      <li><a href="#ruang-lingkup">Yang dicakup kebijakan ini</a></li>
+      <li><a href="#tidak-dikumpulkan">Yang tidak dikumpulkan</a></li>
+      <li><a href="#akun">Akun dan profil</a></li>
+      <li><a href="#pesan">Pesan, berkas, dan pesan suara</a></li>
+      <li><a href="#panggilan">Panggilan dan live grup</a></li>
+      <li><a href="#feeds">Feeds, channel, dan laporan</a></li>
+      <li><a href="#youtube">Lagu dari YouTube</a></li>
+      <li><a href="#asisten">kmy-assisten</a></li>
+      <li><a href="#pihak-lain">Layanan pihak lain</a></li>
+      <li><a href="#catatan-server">Catatan di server</a></li>
+      <li><a href="#browser">Di browser</a></li>
+      <li><a href="#android">Di ponsel Android</a></li>
+      <li><a href="#izin">Izin Android yang diminta</a></li>
+      <li><a href="#hapus">Berapa lama data disimpan dan cara menghapusnya</a></li>
+      <li><a href="#keamanan">Keamanan dan batasnya</a></li>
+      <li><a href="#perubahan">Perubahan pada kebijakan ini</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li><a href="#situs">Halaman web ini</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="ruang-lingkup">Yang dicakup kebijakan ini</h2>
+
+  <p>Kebijakan ini berlaku untuk aplikasi Android Bery-Bery Messenger versi 1.0.0, aplikasi web dan
+  halaman depan di <code>bery2messenger.com</code>, server yang melayani keduanya, dan halaman web
+  yang sedang Anda baca. Server BBM dikelola sendiri oleh pengembang.</p>
+
+  <p>Yang tidak tercakup adalah situs dan aplikasi lain yang Anda buka dari BBM, misalnya tautan di
+  chat, video yang Anda buka di aplikasi YouTube, atau halaman sumber yang dikutip kmy-assisten.
+  Semuanya mengikuti aturannya sendiri.</p>
+
+  <p>Di bawah setiap judul bagian ada penanda yang menunjukkan apa yang tinggal di perangkat Anda,
+  apa yang melibatkan pihak lain, dan apa yang Anda atur sendiri.</p>
+
+  <h2 id="tidak-dikumpulkan">Yang tidak dikumpulkan</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+  </ul>
+
+  <p>BBM tidak menampilkan iklan dan tidak memakai SDK analytics, pelacak, atau pelaporan crash. Aplikasi
+  Android tidak meminta izin kontak, lokasi, atau penyimpanan. Foto dan berkas hanya dibaca saat
+  Anda memilihnya sendiri lewat pemilih bawaan Android atau browser. Isi Anda tidak dipakai untuk
+  melatih model AI.</p>
+
+  <h2 id="akun">Akun dan profil</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <p>Saat mendaftar, server menyimpan alamat email, nama tampilan, dan hash kata sandi (Argon2, bukan
+  kata sandinya). Setiap akun mendapat PIN untuk menambah teman. Yang Anda isi sendiri juga
+  tersimpan di server: foto profil, foto sampul, pesan status, biodata, pilihan bahasa, dan status
+  ketersediaan. Server juga mencatat kapan Anda terakhir aktif.</p>
+
+  <p>Siapa yang melihat apa:</p>
+
+  <ul>
+    <li>Alamat email tidak ditampilkan ke pengguna lain.</li>
+    <li>Nama dan foto profil terlihat oleh orang yang punya alasan melihat Anda, misalnya kontak,
+    sesama anggota grup, orang dalam permintaan pertemanan, orang yang mengetik PIN Anda, dan semua
+    pengguna yang melihat posting Publik Anda.</li>
+    <li>PIN, pesan status, dan status online hanya terlihat oleh kontak. PIN juga terlihat oleh orang
+    yang mengetik PIN Anda dengan lengkap, oleh orang yang Anda kirimi permintaan pertemanan, dan
+    oleh sesama anggota grup yang membuka info anggota.</li>
+    <li>Biodata hanya muncul di info anggota grup.</li>
+    <li>Foto sampul hanya terlihat oleh Anda dan kontak Anda.</li>
+    <li>Status online dan waktu terakhir aktif bisa Anda sembunyikan dari kontak di Pengaturan.</li>
+    <li>Orang yang Anda blokir tidak lagi melihat profil, foto, PIN, maupun biodata Anda.</li>
+  </ul>
+
+  <p>Foto profil, sampul, dan foto grup diperiksa lalu dikodekan ulang oleh server, sehingga data
+  EXIF dan lokasi GPS di foto terbuang.</p>
+
+  <p>Verifikasi dua langkah bisa Anda nyalakan di Pengaturan. Rahasia aplikasi autentikatornya
+  disimpan terenkripsi di server, dan kode cadangannya disimpan sebagai hash.</p>
+
+  <h2 id="pesan">Pesan, berkas, dan pesan suara</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <p>Setiap akun punya pasangan kunci yang dibuat di perangkat. Isi pesan, stiker, keterangan
+  lampiran, dan kutipan balasan dienkripsi di perangkat pengirim untuk setiap peserta chat. Server
+  hanya menerima kunci publik Anda dan cadangan kunci privat yang terkunci kode pemulihan 25
+  karakter. Kode itu ditampilkan sekali dan tidak pernah dikirim ke server, jadi pengembang tidak
+  bisa membuka pesan Anda, juga tidak bisa memulihkannya bila kode itu hilang.</p>
+
+  <p>Foto, berkas, dan pesan suara dienkripsi per potongan di perangkat pengirim, lalu diteruskan
+  server langsung ke perangkat penerima. Server tidak menyimpan berkasnya. Selama berkas belum
+  diambil, salinan terkuncinya menunggu di perangkat pengirim. Foto yang dikirim lewat tombol foto
+  dikodekan ulang lebih dulu, sehingga EXIF dan lokasi GPS tidak ikut. Berkas yang dikirim lewat
+  tombol berkas dikirim apa adanya, termasuk metadatanya, karena Anda memilih berkas aslinya.</p>
+
+  <p>Yang tetap terlihat oleh server: siapa mengirim ke percakapan mana, kapan, jenis pesan,
+  ukurannya, status baca, anggota grup, nama dan foto grup, serta catatan transfer berkas (pengirim,
+  penerima, jenis, ukuran, dan waktu). Pesan yang dikirim sebelum 24 November 2026, sebelum
+  enkripsi end-to-end berlaku, tersimpan dalam bentuk terbaca.</p>
+
+  <p>Saat Anda melaporkan sebuah pesan, server hanya menerima ID pesan, alasan, dan keterangan yang
+  Anda ketik. Isi pesannya tetap terkunci.</p>
+
+  <h2 id="panggilan">Panggilan dan live grup</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <p>Suara dan video panggilan serta live grup mengalir langsung antarperangkat lewat WebRTC dan
+  dienkripsi DTLS-SRTP. BBM tidak merekam panggilan atau live, dan gambar serta suaranya tidak
+  pernah sampai ke server. Peserta lain tetap bisa merekam layarnya sendiri.</p>
+
+  <p>Untuk membuka sambungan, server meneruskan data pembuka panggilan (termasuk alamat IP perangkat)
+  hanya kepada peserta panggilan atau live yang sama, dan tidak mencatatnya di log. Karena
+  sambungannya langsung, lawan bicara dan peserta live lain bisa mengetahui alamat IP Anda, termasuk
+  alamat di jaringan lokal. Perangkat juga menghubungi server STUN Cloudflare untuk mengetahui
+  alamat publiknya sendiri, sehingga Cloudflare melihat alamat IP itu.</p>
+
+  <p>Dari live grup, server hanya menyimpan catatan: judul, deskripsi, siapa yang memulai, waktu mulai
+  dan selesai, dan siapa duduk di kursi mana. Panggilan hanya bisa dilakukan antarkontak, dan live
+  hanya terbuka bagi anggota grup itu.</p>
+
+  <h2 id="feeds">Feeds, channel, dan laporan</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <p>Posting Feeds, gambar posting, suka, channel beserta posting dan komentarnya disimpan di server
+  tanpa enkripsi end-to-end, karena server yang memutuskan siapa boleh melihatnya. Untuk setiap
+  posting Anda memilih Publik (semua pengguna BBM yang sudah masuk), Kontak, atau Hanya saya, dan
+  pilihan itu bisa Anda ubah kapan saja lewat Edit postingan. Gambar posting dikodekan ulang
+  sebelum diunggah, jadi EXIF dan lokasi tidak ikut.</p>
+
+  <p>Laporan yang Anda kirim tentang pengguna, posting, channel, atau komentar berisi jenis dan ID yang
+  dilaporkan, alasan, dan keterangan yang Anda ketik. Pengelola BBM membacanya untuk menangani
+  penyalahgunaan. Orang yang dilaporkan tidak mendapat pemberitahuan tentang laporan itu.</p>
+
+  <h2 id="youtube">Lagu dari YouTube</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <p>BBM memakai YouTube API Services untuk mencari lagu yang bisa Anda pasang di posting. Dengan
+  memakai fitur ini, Anda terikat pada
+  <a href="https://www.youtube.com/t/terms">Persyaratan Layanan YouTube</a>, dan data yang diproses
+  Google mengikuti <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.
+  Layar pencarian lagu di aplikasi menautkan keduanya.</p>
+
+  <ul>
+    <li>Kata kunci pencarian dikirim server BBM ke YouTube Data API dengan kunci milik server. Yang
+    sampai ke Google adalah alamat server, bukan alamat ponsel Anda, dan tanpa nama, email, atau ID
+    akun Anda. Hasil pencarian disimpan di cache server selama 6 jam tanpa identitas pencarinya.</li>
+    <li>Untuk lagu yang Anda pasang, server menyimpan ID video, judul, nama channel, waktu mulai, dan
+    lama potongan. Server mengambil judul dan channel itu dari YouTube dan mencocokkannya ulang
+    paling lambat 30 hari sekali. Lagu yang videonya tidak bisa diputar lagi dilepas dari posting.</li>
+    <li>Audio dan video YouTube tidak pernah diunduh, disimpan, atau diteruskan oleh server BBM.</li>
+    <li>Di Android, lagu diputar lewat pemutar YouTube resmi (<code>youtube-nocookie.com</code>) yang
+    terlihat di layar, dan baru berbunyi setelah Anda mengetuk Putar. Saat gambar kecil video tampil,
+    saat pemutar dibuka, dan saat Anda membuka Buka di YouTube, ponsel menghubungi YouTube secara
+    langsung, sehingga Google melihat alamat IP ponsel dan informasi browser bawaan ponsel. Pemutar
+    itu bisa menyimpan data di penyimpanan WebView milik BBM di ponsel Anda.</li>
+    <li>Aplikasi web tidak memutar lagu di dalam halaman. Web hanya menautkan ke YouTube.</li>
+  </ul>
+
+  <p>BBM tidak meminta akses ke akun Google atau YouTube Anda. Akses yang pernah Anda berikan ke
+  aplikasi lain bisa Anda lihat dan cabut di
+  <a href="https://security.google.com/settings/security/permissions">halaman keamanan akun Google</a>.
+  Untuk berhenti mengirim data ke YouTube, cukup jangan memakai fitur lagu. Lagu yang sudah
+  terpasang ikut hilang saat Anda menghapus lagu dari posting atau menghapus postingnya.</p>
+
+  <h2 id="asisten">kmy-assisten</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <p>Setiap akun mendapat chat dengan kmy-assisten, asisten AI milik BBM. Chat ini memakai amplop
+  enkripsi yang sama, tetapi penerimanya server, jadi server bisa membaca isinya. Model AI-nya
+  berjalan di komputer server BBM sendiri, sehingga pertanyaan Anda tidak dikirim ke layanan AI
+  luar.</p>
+
+  <p>Untuk pertanyaan yang butuh informasi terbaru, misalnya berita, harga, atau cuaca, server mencari
+  di DuckDuckGo lalu membuka beberapa halaman hasilnya. Yang dikirim hanya kata kunci dari pesan
+  terakhir Anda, setelah email, nomor panjang, dan alamat web dibuang. Nama, ID, dan riwayat chat
+  tidak ikut. DuckDuckGo dan situs yang dibuka melihat alamat server BBM, bukan alamat Anda.</p>
+
+  <h2 id="pihak-lain">Layanan pihak lain</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <div class="scroll-x">
+    <table>
+      <caption>Pihak lain yang menerima data dari BBM</caption>
+      <thead>
+        <tr><th scope="col">Pihak</th><th scope="col">Yang diterima, dan kapan</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Cloudflare</th>
+          <td>Setiap kali aplikasi atau situs dibuka: alamat IP, waktu, jalur yang dibuka, ukuran lalu
+          lintas, cookie atau token sesi, dan isi yang tidak dienkripsi end-to-end seperti profil dan
+          Feeds. Sambungan HTTPS ke <code>bery2messenger.com</code> berakhir di Cloudflare lalu
+          diteruskan ke server BBM. Isi chat dan berkas tetap terkunci.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cloudflare STUN</th>
+          <td>Alamat IP publik perangkat, saat panggilan atau live dimulai.</td>
+        </tr>
+        <tr>
+          <th scope="row">Resend</th>
+          <td>Email dikirim saat Anda mendaftar, mereset kata sandi, atau mengubah verifikasi dua
+          langkah. Resend menerima alamat tujuan, nama tampilan, bahasa akun, dan isi email. Tautan
+          verifikasi berlaku 24 jam, tautan reset kata sandi satu jam. Isi chat tidak pernah lewat
+          Resend.</td>
+        </tr>
+        <tr>
+          <th scope="row">Google (Firebase Cloud Messaging)</th>
+          <td>Hanya dari aplikasi Android: token push perangkat dan data pemasangan Firebase. Setiap
+          panggilan masuk mengirim push berisi jenis kabar, ID panggilan, dan jenis media, tanpa nama,
+          foto, atau nomor. Google tahu kapan ponsel menerima panggilan BBM.</td>
+        </tr>
+        <tr>
+          <th scope="row">Google (YouTube)</th>
+          <td>Saat Anda mencari atau memutar lagu. Rinciannya ada di bagian Lagu dari YouTube.</td>
+        </tr>
+        <tr>
+          <th scope="row">DuckDuckGo dan situs hasil pencarian</th>
+          <td>Kata kunci tanpa identitas, dari alamat server, saat kmy-assisten perlu mencari di web.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="catatan-server">Catatan di server</h2>
+
+  <ul class="tags">
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <p>Server mencatat setiap permintaan dengan waktu, jalur, kode hasil, durasi, dan ID akun. Catatan itu
+  tidak memuat alamat IP, isi pesan, kata sandi, token, cookie, atau kata kunci pencarian lagu.
+  Berkas catatan berputar setiap 10 MB dan hanya lima berkas terakhir yang disimpan.</p>
+
+  <p>Daftar perangkat di Pengaturan menyimpan jenis browser atau aplikasi (user agent), tiga angka
+  pertama alamat IP (misalnya <code>203.0.113.0/24</code>, tanpa angka terakhir), serta kapan
+  perangkat itu masuk dan terakhir aktif. Dari daftar itu Anda bisa mengeluarkan perangkat yang
+  tidak Anda kenali.</p>
+
+  <h2 id="browser">Di browser</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <p>Aplikasi web memakai tiga cookie dari <code>bery2messenger.com</code>, tanpa cookie pihak lain:</p>
+
+  <ul>
+    <li><code>bbm_session</code>, sesi masuk Anda, berlaku 30 hari;</li>
+    <li><code>bbm_csrftoken</code>, penahan permintaan palsu dari situs lain;</li>
+    <li><code>bbm_device</code>, penanda perangkat yang pernah masuk (ringkasan email dan ID acak),
+    berlaku setahun, supaya orang lain tidak bisa mengunci login Anda dengan menebak kata sandi
+    berkali-kali.</li>
+  </ul>
+
+  <p>Penyimpanan browser (IndexedDB dan localStorage) menyimpan kunci akun yang tidak bisa diekspor,
+  salinan terkunci berkas yang sedang dikirim, pesan yang menunggu terkirim, draf, catatan kunci
+  kontak, chat yang disematkan, stiker terakhir, tema, dan nada dering. Keluar dari BBM menghapus
+  kunci akun, antrean kirim, dan catatan kunci kontak dari browser itu.</p>
+
+  <p>Notifikasi pesan di browser hanya muncul bila Anda mengizinkannya, dan dibuat oleh browser Anda
+  sendiri, tanpa layanan push.</p>
+
+  <h2 id="android">Di ponsel Android</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+  </ul>
+
+  <p>Aplikasi menyimpan salinan chat, kunci akun, pesan yang menunggu terkirim, dan token masuk di
+  penyimpanan pribadinya, terenkripsi dengan kunci Android Keystore yang tidak bisa diekspor.
+  Berkas yang sedang dikirim atau diterima disimpan dalam bentuk terkunci. Rekaman pesan suara hanya
+  berupa berkas sementara selama direkam dan dihapus setelah dikirim atau dibuang. Gambar seperti
+  foto profil dan gambar posting disimpan di cache aplikasi.</p>
+
+  <p>Data BBM tidak ikut backup Android dan tidak ikut dipindahkan ke ponsel baru. Keluar dari BBM
+  menghapus token, kunci akun, antrean kirim, dan salinan chat dari ponsel seketika, juga saat
+  offline. Berkas yang Anda simpan lewat tombol Simpan menjadi berkas biasa di tempat yang Anda pilih.</p>
+
+  <p>Aplikasi Android menampilkan notifikasi untuk panggilan, live grup, dan transfer berkas. Di layar
+  kunci notifikasi itu tidak menampilkan nama orang, nama grup, atau nama berkas, dan panggilan masuk
+  hanya bertuliskan "Panggilan BBM masuk" sampai ponsel dibuka. Layar kode pemulihan tidak bisa
+  di-screenshot, dan kode yang disalin ditandai sensitif di Android 13 ke atas. Di Android 8 sampai
+  12, aplikasi lain yang aktif masih bisa membaca kode yang disalin ke papan klip.</p>
+
+  <p>Kamera untuk memindai QR teman membaca gambar di ponsel tanpa menyimpan atau mengirimnya.</p>
+
+  <h2 id="izin">Izin Android yang diminta</h2>
+
+  <ul class="tags">
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <div class="scroll-x">
+    <table>
+      <caption>Izin yang dideklarasikan aplikasi dan alasannya</caption>
+      <thead>
+        <tr><th scope="col">Izin</th><th scope="col">Untuk apa</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></th>
+          <td>Tersambung ke server BBM dan perangkat lain, serta menampilkan status koneksi.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>RECORD_AUDIO</code></th>
+          <td>Panggilan, live grup, dan pesan suara. Diminta saat pertama Anda memakai salah satunya.
+          Mikrofon dilepas saat panggilan, live, atau rekaman selesai.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>CAMERA</code></th>
+          <td>Panggilan video, live grup, memotret foto profil, dan memindai QR teman. Diminta saat
+          pertama dipakai.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>POST_NOTIFICATIONS</code></th>
+          <td>Notifikasi panggilan, live grup, dan transfer berkas. Di Android 13 ke atas Anda bisa
+          menolaknya.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>USE_FULL_SCREEN_INTENT</code></th>
+          <td>Menampilkan layar panggilan masuk saat ponsel terkunci.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>,
+          <code>FOREGROUND_SERVICE_CAMERA</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code></th>
+          <td>Menjaga panggilan, live, dan transfer berkas tetap berjalan saat Anda pindah aplikasi.
+          Selama itu notifikasinya terlihat.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>MODIFY_AUDIO_SETTINGS</code>, <code>VIBRATE</code>,
+          <code>WAKE_LOCK</code></th>
+          <td>Mengatur speaker selama panggilan, getar dering dan PING!, dan menjaga ponsel tetap
+          bangun saat panggilan masuk.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Semua izin bisa Anda cabut di Setelan Android. Fitur yang memerlukannya berhenti bekerja, sisanya
+  tetap jalan.</p>
+
+  <h2 id="hapus">Berapa lama data disimpan dan cara menghapusnya</h2>
+
+  <ul class="tags">
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <ul>
+    <li>Akun, profil, kontak, grup, pesan terkunci, dan posting disimpan selama akun ada, kecuali Anda
+    menghapusnya lebih dulu.</li>
+    <li>Pesan yang ditarik atau habis waktunya karena timer dihapus dari server. Salinan yang sudah
+    ada di perangkat penerima, tangkapan layar, atau backup server tidak ikut terhapus saat itu.</li>
+    <li>Posting Feeds dan lagu di dalamnya hilang saat Anda menghapus posting.</li>
+    <li>Sesi di browser berlaku sampai 30 hari. Sesi di aplikasi Android diperpanjang setiap kali
+    dipakai dan berakhir bila tidak dipakai selama 30 hari. Token push ikut terhapus saat Anda keluar
+    atau sesinya dicabut.</li>
+    <li>Tautan verifikasi email dihapus sehari setelah berakhir. Hitungan batas percobaan hilang paling
+    lama dalam sehari.</li>
+    <li>Server membuat backup database dan media setiap hari dan menyimpan 14 backup terakhir. Data
+    yang sudah Anda hapus masih bisa ada di backup sampai backup itu tergeser, sekitar dua minggu.</li>
+  </ul>
+
+  <p>Aplikasi belum punya tombol hapus akun. Untuk menghapus akun, kirim email dari alamat yang
+  terdaftar ke alamat di bagian Kontak. Pengembang lalu menghapus akun beserta profil, foto, kontak,
+  posting, suka, sesi, kunci, dan token push Anda. Pesan yang pernah Anda kirim tetap ada di chat
+  lawan bicara dan grup dalam bentuk terkunci, tanpa nama pengirim.</p>
+
+  <h2 id="keamanan">Keamanan dan batasnya</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+    <li class="tag t-luar">Melibatkan pihak lain</li>
+  </ul>
+
+  <p>Sambungan ke server memakai HTTPS. Kata sandi di-hash, login dibatasi lajunya, dan perangkat yang
+  dikeluarkan langsung kehilangan aksesnya. Tidak ada sistem yang bebas risiko, dan BBM punya batas
+  yang perlu Anda ketahui:</p>
+
+  <ul>
+    <li>Metadata pesan, profil, Feeds, channel, dan chat dengan kmy-assisten bisa dibaca pengelola
+    server.</li>
+    <li>Aplikasi web memuat JavaScript dari server setiap kali dibuka. Server yang disusupi bisa
+    mengirim kode yang mencuri kunci di browser. Aplikasi Android tidak punya kelemahan ini untuk
+    kodenya sendiri.</li>
+    <li>Panggilan belum dicocokkan dengan kunci akun, jadi server yang disusupi bisa menyisipkan diri
+    di tengah panggilan tanpa terlihat. Untuk chat, kode keamanan di profil kontak membantu Anda
+    memeriksa bahwa kuncinya asli.</li>
+    <li>Aplikasi Android belum punya kunci aplikasi sendiri. Siapa pun yang memegang ponsel yang tidak
+    terkunci bisa membuka chat Anda.</li>
+    <li>Belum ada uji penetrasi oleh pihak luar.</li>
+  </ul>
+
+  <h2 id="perubahan">Perubahan pada kebijakan ini</h2>
+
+  <p>Halaman ini menggambarkan Bery-Bery Messenger versi 1.0.0. Kalau ada perubahan yang memengaruhi
+  data Anda, halaman ini diperiksa ulang terhadap kode versi barunya, dan versi baru mendapat
+  halamannya sendiri. Tanggal di bagian atas menunjukkan kapan pembaruan terakhir dilakukan.</p>
+
+  <p>Halaman untuk versi lama tetap disimpan di Privacy Center dan tidak dihapus, supaya Anda bisa
+  membandingkan sendiri apa yang berubah.</p>
+
+  <h2 id="kontak">Kontak</h2>
+
+  <ul class="tags">
+    <li class="tag t-kontrol">Anda yang mengatur</li>
+  </ul>
+
+  <p>Untuk pertanyaan soal halaman ini atau permintaan menghapus akun, kirim email ke
+  <a href="mailto:lexyong66@gmail.com">lexyong66@gmail.com</a>. BBM tidak mengirim informasi
+  perangkat atau isi chat secara otomatis. Pengembang hanya menerima apa yang Anda tulis dan
+  lampirkan sendiri di email itu.</p>
+
+  <h2 id="situs">Halaman web ini</h2>
+
+  <ul class="tags">
+    <li class="tag t-lokal">Di perangkat Anda</li>
+  </ul>
+
+  <p>Privacy Center dan halaman yang sedang Anda baca seluruhnya statis. Tidak ada analytics,
+  cookie, atau penyimpanan di peramban Anda, dan tidak ada permintaan ke layanan luar.</p>
+
+  <p class="sign-off">Kebijakan ini disusun dari pemeriksaan kode sumber Bery-Bery Messenger 1.0.0
+  pada 23 Desember 2026: aplikasi Android, aplikasi web, dan server yang terpasang di
+  <code>bery2messenger.com</code>, serta pengaturan server saat itu. Kode sumbernya belum diterbitkan
+  di repository publik. Kalau Anda menemukan bagian yang tidak cocok dengan perilaku aplikasi, beri
+  tahu lewat alamat email di atas.</p>
+
+</article>
+
+</main>
+
+</body>
+</html>

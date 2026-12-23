@@ -31,5 +31,13 @@
       "v1.0.0"
     ],
     "repository": "ExsoKamabay/LX-Launcher"
+  },
+  {
+    "project name": "bery-bery-messenger",
+    "path": "Privacy-Policy/bery-bery-messenger",
+    "default version": "v1.0.0",
+    "versions": [
+      "v1.0.0"
+    ]
   }
 ]
